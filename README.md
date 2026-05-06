@@ -24,43 +24,6 @@ Only the lightweight HGNN student runs at inference, preserving serving-time eff
 
 ---
 
-## 🏗️ Framework Architecture
-
-```
-                ┌──────────────────────────────────────────────────────┐
-                │                    INPUT DATA                         │
-                │  User–Item Interactions │ Trust Network │ Review Text │
-                └──────────────────────────────────────────────────────┘
-                                          │
-              ┌───────────────────────────┼───────────────────────────┐
-              │                           │                           │
-              ▼                           ▼                           ▼
-    ┌─────────────────┐         ┌─────────────────┐         ┌─────────────────┐
-    │  USER TEACHER   │         │  ITEM TEACHER   │         │  STUDENT MODEL  │
-    │  (User-based)   │         │  (Item-based)   │         │     (HGNN)      │
-    │                 │         │                 │         │                 │
-    │ Trust Graph +   │         │ Item Co-graph + │         │   Hypergraph    │
-    │ User Reviews    │         │ Item Reviews    │         │ Neural Network  │
-    │      (GCN)      │         │      (GCN)      │         │                 │
-    │      + BERT     │         │      + BERT     │         │                 │
-    └────────┬────────┘         └────────┬────────┘         └────────┬────────┘
-             │                           │                           │
-             │   Contrastive Alignment   │                           │
-             └───────────┬───────────────┘                           │
-                         │                                           │
-                         │      Contrastive Knowledge Distillation   │
-                         └────────────────────┬──────────────────────┘
-                                              │
-                                              ▼
-                         ┌──────────────────────────────────────┐
-                         │  Joint Optimization (BPR + InfoNCE)  │
-                         └──────────────────────────────────────┘
-                                              │
-                                              ▼
-                                    Top-K Recommendation
-```
-
----
 
 ## 📁 Repository Structure
 
